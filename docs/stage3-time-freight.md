@@ -18,7 +18,7 @@ Headline findings:
   which 2017-12 drops to BRL 726,033.
 - 2018 runs at a high plateau of roughly BRL 830k-980k per month
   (peak 2018-05, BRL 977,545).
-- Average order value sits around BRL 135-153 in the mature months; the
+- Average order value sits around BRL 124-146 in the mature months; the
   Black Friday peak month is at the low end (BRL 135.51).
 - Edge months are artefacts of the dataset window, not real demand:
   2016-09 has one order, there is no 2016-11 row at all, and the dataset
@@ -65,5 +65,5 @@ Headline findings:
 ```bash
 python src/build_dataset.py      # stage 1 database, if not built yet
 python src/build_time_freight.py # writes the three CSVs above
-python -m pytest tests/ -q       # 34 checks (20 stage 1 + 14 stage 3)
+python -m pytest tests/ -q       # 53 checks in the full suite (14 for this stage)
 ```
