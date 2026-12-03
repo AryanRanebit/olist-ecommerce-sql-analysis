@@ -1,8 +1,8 @@
 # olist-ecommerce-sql-analysis
 
-SQL analysis of the Brazilian e-commerce dataset (Kaggle Olist): revenue categories, delivery trends, and customer ratings.
+SQL analysis of the Brazilian e-commerce dataset (Kaggle Olist): revenue categories, delivery trends, customer ratings and customer segmentation.
 
-**Status: all three planned stages complete.**
+**Status: complete - four analysis stages plus final recommendations.**
 
 - Stage 1 (done): reproducible data pipeline - fetch the nine Olist CSVs,
   load them into a local SQLite database (`data/processed/olist.db`) and run
@@ -14,6 +14,10 @@ SQL analysis of the Brazilian e-commerce dataset (Kaggle Olist): revenue categor
 - Stage 3 (done): monthly revenue trend, freight share and review score
   vs delivery lateness (41 passing tests). Methods and headline findings:
   [docs/stage3-time-freight.md](docs/stage3-time-freight.md).
+- Stage 4 (done): RFM-style customer segmentation - 97% one-time buyers,
+  repeat buyers are 3% of customers and spend ~3.5x more per customer
+  (53 passing tests). Methods and headline findings:
+  [docs/stage4-segmentation.md](docs/stage4-segmentation.md).
 - Final findings and recommendations:
   [docs/final-recommendations.md](docs/final-recommendations.md).
 
@@ -39,5 +43,6 @@ python src/fetch_data.py     # downloads raw CSVs into data/raw/
 python src/build_dataset.py  # builds data/processed/olist.db + checks
 python src/build_analysis.py     # writes results/*.csv analysis tables
 python src/build_time_freight.py # trend, freight and lateness tables
-python -m pytest tests/ -q       # 41 integrity + analysis tests
+python src/build_segmentation.py   # customer segmentation tables
+python -m pytest tests/ -q       # 53 integrity + analysis tests
 ```

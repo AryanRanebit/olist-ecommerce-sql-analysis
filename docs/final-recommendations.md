@@ -1,10 +1,10 @@
 # Final findings and recommendations
 
-Summary of what the three analysis stages measured and where an operations
+Summary of what the four analysis stages measured and where an operations
 team would act first. Every figure comes from the built tables in
 `results/` (96,478 delivered orders, 2016-2018); methods are in
-`docs/data-pipeline.md`, `docs/stage2-analysis.md` and
-`docs/stage3-time-freight.md`.
+`docs/data-pipeline.md`, `docs/stage2-analysis.md`,
+`docs/stage3-time-freight.md` and `docs/stage4-segmentation.md`.
 
 ## What was measured
 
@@ -23,6 +23,11 @@ team would act first. Every figure comes from the built tables in
 - **Reviews**: average 4.09, 57.8% five-star. On-time or early deliveries
   (92.0% of reviews) average 4.29 stars; 3.18 at 1-7 days late; 1.75/1.62
   at 8-14 / 15-30 days late.
+- **Customers**: 97.0% of the 93,358 unique customers ordered exactly
+  once. Repeat buyers are 3.0% of customers and 5.5% of revenue
+  (BRL 728,409); champions average BRL 270.97 in lifetime spend and
+  at-risk repeat buyers BRL 251.85, against roughly BRL 76-77 for an
+  average one-time buyer outside the top spend quintile.
 
 ## Recommendations
 
@@ -39,7 +44,12 @@ team would act first. Every figure comes from the built tables in
    in AM, 18.6% in AC, 17.1% in AP, vs 12.2% in SP). They are the first
    candidates for a carrier review or revised delivery promises. This is
    a customer-state view; these tables do not isolate individual sellers.
-3. **Plan November capacity around Black Friday volume.** In 2017-11,
+3. **Win back the at-risk repeat buyers.** The 1,599 customers with
+   two or more past orders but no recent purchase average BRL 251.85 in
+   lifetime spend - more than three times an average one-time buyer -
+   and are a proven multi-order audience, so a reactivation campaign
+   starts there before broad discounts.
+4. **Plan November capacity around Black Friday volume.** In 2017-11,
    revenue (BRL 987,765) ran about 44% above the October-December average
    and order count (7,289) about 46% above, while average order value fell
    (BRL 135.51 vs 144.76 in October) - the peak is more orders, not bigger
