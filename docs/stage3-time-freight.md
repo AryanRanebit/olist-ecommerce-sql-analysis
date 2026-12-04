@@ -65,5 +65,5 @@ Headline findings:
 ```bash
 python src/build_dataset.py      # stage 1 database, if not built yet
 python src/build_time_freight.py # writes the three CSVs above
-python -m pytest tests/ -q       # 53 checks in the full suite (14 for this stage)
+python -m pytest tests/ -q       # 60 checks in the full suite (14 for this stage)
 ```

@@ -1,10 +1,11 @@
 # Final findings and recommendations
 
-Summary of what the four analysis stages measured and where an operations
+Summary of what the five analysis stages measured and where an operations
 team would act first. Every figure comes from the built tables in
 `results/` (96,478 delivered orders, 2016-2018); methods are in
 `docs/data-pipeline.md`, `docs/stage2-analysis.md`,
-`docs/stage3-time-freight.md` and `docs/stage4-segmentation.md`.
+`docs/stage3-time-freight.md`, `docs/stage4-segmentation.md` and
+`docs/stage5-lateness.md`.
 
 ## What was measured
 
@@ -28,6 +29,10 @@ team would act first. Every figure comes from the built tables in
   (BRL 728,409); champions average BRL 270.97 in lifetime spend and
   at-risk repeat buyers BRL 251.85, against roughly BRL 76-77 for an
   average one-time buyer outside the top spend quintile.
+
+- **Sellers**: the median ranked seller (30+ orders) is late on 6.6% of
+  orders; the worst tenth (62 sellers) is late on 19.0% and causes 14.3%
+  of late orders, so lateness is broad, not concentrated.
 
 ## Recommendations
 
