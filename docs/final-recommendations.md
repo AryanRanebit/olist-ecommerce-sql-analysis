@@ -50,8 +50,9 @@ team would act first. Every figure comes from the built tables in
    and are a proven multi-order audience, so a reactivation campaign
    starts there before broad discounts.
 4. **Plan November capacity around Black Friday volume.** In 2017-11,
-   revenue (BRL 987,765) ran about 44% above the October-December average
-   and order count (7,289) about 46% above, while average order value fell
+   revenue (BRL 987,765) ran about 44% above the average of
+   October and December 2017 and order count (7,289) about 46% above,
+   while average order value fell
    (BRL 135.51 vs 144.76 in October) - the peak is more orders, not bigger
    baskets, so the strain lands on fulfilment and support.
 
