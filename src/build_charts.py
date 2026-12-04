@@ -1,0 +1,101 @@
+"""Draw README charts from the CSVs in results/ (no new calculations).
+
+Every plotted value is read straight from a results CSV, so the charts
+cannot drift from the tables. Writes PNGs to docs/charts/.
+
+Run: python src/build_charts.py   (needs matplotlib)
+"""
+
+import csv
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+RESULTS = ROOT / "results"
+OUT = ROOT / "docs" / "charts"
+BLUE, RED, GREY = "#2f6db5", "#c0392b", "#8a8f98"
+
+
+def read(name):
+    with (RESULTS / name).open() as f:
+        return list(csv.DictReader(f))
+
+
+def save(fig, name):
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(OUT / name, dpi=130)
+    plt.close(fig)
+
+
+def monthly_revenue():
+    rows = read("monthly_revenue_trend.csv")
+    months = [r["month"] for r in rows]
+    rev = [float(r["revenue_brl"]) / 1000 for r in rows]
+    fig, ax = plt.subplots(figsize=(9, 4))
+    colors = [RED if m == "2017-11" else BLUE for m in months]
+    ax.bar(range(len(months)), rev, color=colors)
+    ax.set_xticks(range(len(months)))
+    ax.set_xticklabels(months, rotation=70, fontsize=8)
+    ax.set_ylabel("Delivered-item revenue (BRL thousand)")
+    ax.set_title("Monthly revenue: Black Friday 2017-11 is the peak (red)")
+    save(fig, "monthly_revenue.png")
+
+
+def review_vs_lateness():
+    rows = read("review_score_vs_lateness.csv")
+    labels = [r["delivery_bucket"] for r in rows]
+    scores = [float(r["avg_review_score"]) for r in rows]
+    fig, ax = plt.subplots(figsize=(8, 4))
+    bars = ax.bar(labels, scores, color=[BLUE] + [RED] * (len(rows) - 1))
+    for b, s, r in zip(bars, scores, rows):
+        ax.text(b.get_x() + b.get_width() / 2, s + 0.05,
+                f"{s:.2f}\n(n={int(r['reviews']):,})", ha="center", fontsize=8)
+    ax.set_ylim(0, 5)
+    ax.set_ylabel("Average review score")
+    ax.set_title("Review score drops once delivery is late")
+    plt.setp(ax.get_xticklabels(), fontsize=8)
+    save(fig, "review_vs_lateness.png")
+
+
+def segment_revenue_share():
+    rows = read("segment_summary.csv")
+    labels = [r["segment"].replace("_", " ") for r in rows]
+    cust = [float(r["customer_pct"]) for r in rows]
+    rev = [float(r["revenue_pct"]) for r in rows]
+    y = range(len(rows))
+    fig, ax = plt.subplots(figsize=(8, 4))
+    ax.barh([i + 0.2 for i in y], cust, height=0.4, color=GREY,
+            label="% of customers")
+    ax.barh([i - 0.2 for i in y], rev, height=0.4, color=BLUE,
+            label="% of revenue")
+    ax.set_yticks(list(y))
+    ax.set_yticklabels(labels, fontsize=9)
+    ax.invert_yaxis()
+    ax.set_xlabel("Percent")
+    ax.set_title("Customer segments: share of customers vs share of revenue")
+    ax.legend()
+    save(fig, "segment_revenue_share.png")
+
+
+def seller_lateness_distribution():
+    rows = read("seller_lateness.csv")
+    rates = [float(r["late_pct"]) for r in rows]
+    fig, ax = plt.subplots(figsize=(8, 4))
+    ax.hist(rates, bins=20, color=BLUE)
+    ax.set_xlabel("Late-delivery rate per seller (%)")
+    ax.set_ylabel(f"Sellers (n={len(rows)}, 30+ delivered orders)")
+    ax.set_title("Late-delivery rate varies widely across sellers")
+    save(fig, "seller_lateness.png")
+
+
+if __name__ == "__main__":
+    monthly_revenue()
+    review_vs_lateness()
+    segment_revenue_share()
+    seller_lateness_distribution()
+    print("wrote 4 charts to", OUT)

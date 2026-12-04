@@ -1,8 +1,8 @@
 # olist-ecommerce-sql-analysis
 
-SQL analysis of the Brazilian e-commerce dataset (Kaggle Olist): revenue categories, delivery trends, customer ratings and customer segmentation.
+SQL analysis of the Brazilian e-commerce dataset (Kaggle Olist): revenue categories, delivery trends, customer ratings, customer segmentation and late-delivery sources.
 
-**Status: complete - four analysis stages plus final recommendations.**
+**Status: complete - five analysis stages plus final recommendations.**
 
 - Stage 1 (done): reproducible data pipeline - fetch the nine Olist CSVs,
   load them into a local SQLite database (`data/processed/olist.db`) and run
@@ -18,8 +18,40 @@ SQL analysis of the Brazilian e-commerce dataset (Kaggle Olist): revenue categor
   repeat buyers are 3% of customers and spend ~3.5x more per customer
   (53 passing tests). Methods and headline findings:
   [docs/stage4-segmentation.md](docs/stage4-segmentation.md).
+- Stage 5 (done): where late deliveries come from - late rate per seller
+  and category. Lateness is spread wide: the worst tenth of sellers is late
+  19.0% of the time but causes only 14.3% of late orders (60 passing
+  tests). Methods and findings: [docs/stage5-lateness.md](docs/stage5-lateness.md).
 - Final findings and recommendations:
   [docs/final-recommendations.md](docs/final-recommendations.md).
+
+## Summary
+
+Analysis of ~100k real Olist marketplace orders (2016-2018) in SQL on
+SQLite, built as a reproducible pipeline with 60 independent tests. Main
+findings: R$ 13.22M delivered revenue with a Black Friday 2017 peak;
+orders delivered 8-30 days late average 1.6-1.8 stars against 4.29
+on time; 97% of customers order only once; the worst tenth of sellers is
+late on 19.0% of orders but causes 14.3% of all late orders.
+
+## Charts
+
+![Monthly revenue](docs/charts/monthly_revenue.png)
+![Review score vs lateness](docs/charts/review_vs_lateness.png)
+![Segment revenue share](docs/charts/segment_revenue_share.png)
+
+## SQL techniques used
+
+- CTEs and multi-table joins across orders, items, customers, products,
+  sellers and reviews (`src/build_analysis.py`, `src/build_time_freight.py`).
+- Window functions: `NTILE(5)` quintile scoring for recency and spend
+  (`src/build_segmentation.py`).
+- Conditional aggregation and `CASE` bucketing for lateness bands and
+  customer segments.
+- `COALESCE` fallbacks for the two untranslated categories and
+  `SELECT DISTINCT` pair counting to avoid double-counting multi-item orders.
+- Every analysis table is re-derived in plain Python by the tests, so the
+  SQL is checked against an independent calculation.
 
 ## Data source and license
 
@@ -44,5 +76,7 @@ python src/build_dataset.py  # builds data/processed/olist.db + checks
 python src/build_analysis.py     # writes results/*.csv analysis tables
 python src/build_time_freight.py # trend, freight and lateness tables
 python src/build_segmentation.py   # customer segmentation tables
-python -m pytest tests/ -q       # 53 integrity + analysis tests
+python src/build_lateness.py       # seller and category lateness tables
+python src/build_charts.py         # README charts (needs matplotlib)
+python -m pytest tests/ -q       # 60 integrity + analysis tests
 ```

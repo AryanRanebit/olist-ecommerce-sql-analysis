@@ -1,0 +1,12 @@
+metric,value
+seller_order_pairs,97811
+late_seller_order_pairs,7844
+late_pct_all,8.0
+sellers_total,2970
+sellers_with_30plus_orders,627
+median_seller_late_pct,6.6
+p90_seller_late_pct,14.6
+worst_decile_sellers,62
+worst_decile_share_of_orders_pct,6.0
+worst_decile_share_of_late_orders_pct,14.3
+worst_decile_late_pct,19.0
