@@ -2,7 +2,7 @@
 
 SQL analysis of the Brazilian e-commerce dataset (Kaggle Olist): revenue categories, delivery trends, customer ratings, customer segmentation and late-delivery sources.
 
-**Status: complete - five analysis stages plus final recommendations.**
+**Status: complete - six analysis stages plus final recommendations.**
 
 - Stage 1 (done): reproducible data pipeline - fetch the nine Olist CSVs,
   load them into a local SQLite database (`data/processed/olist.db`) and run
@@ -22,6 +22,11 @@ SQL analysis of the Brazilian e-commerce dataset (Kaggle Olist): revenue categor
   and category. Lateness is spread wide: the worst tenth of sellers is late
   19.0% of the time but causes only 14.3% of late orders (60 passing
   tests). Methods and findings: [docs/stage5-lateness.md](docs/stage5-lateness.md).
+- Stage 6 (done): window-function deep dive - month-over-month growth with
+  `LAG`, top 3 sellers per state, days between a customer's first and second
+  order, median delivery time per state (68 passing tests). Methods,
+  findings and interview practice questions:
+  [docs/stage6-window-functions.md](docs/stage6-window-functions.md).
 - Final findings and recommendations:
   [docs/final-recommendations.md](docs/final-recommendations.md).
 
@@ -45,7 +50,9 @@ late on 19.0% of orders but causes 14.3% of all late orders.
 - CTEs and multi-table joins across orders, items, customers, products,
   sellers and reviews (`src/build_analysis.py`, `src/build_time_freight.py`).
 - Window functions: `NTILE(5)` quintile scoring for recency and spend
-  (`src/build_segmentation.py`).
+  (`src/build_segmentation.py`); `LAG`, `ROW_NUMBER`, moving average,
+  running total, `COUNT/SUM OVER (PARTITION BY ...)` and a hand-built median
+  (`src/build_window_analysis.py`).
 - Conditional aggregation and `CASE` bucketing for lateness bands and
   customer segments.
 - `COALESCE` fallbacks for the two untranslated categories and
