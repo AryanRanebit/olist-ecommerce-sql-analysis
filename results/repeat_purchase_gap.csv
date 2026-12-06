@@ -1,0 +1,6 @@
+gap_bucket,repeat_customers,pct_of_repeat_customers
+under 24 hours,853,30.5
+1-30 days,559,20.0
+31-90 days,495,17.7
+91-180 days,409,14.6
+over 180 days,485,17.3
