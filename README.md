@@ -62,6 +62,7 @@ late on 19.0% of orders but causes 14.3% of all late orders.
 
 ## Data source and license
 
+- Code: [MIT License](LICENSE).
 - Dataset: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
   (Kaggle, Version 2): ~100k real, anonymised orders from 2016-2018 across
   Brazilian marketplaces.
@@ -84,6 +85,7 @@ python src/build_analysis.py     # writes results/*.csv analysis tables
 python src/build_time_freight.py # trend, freight and lateness tables
 python src/build_segmentation.py   # customer segmentation tables
 python src/build_lateness.py       # seller and category lateness tables
+python src/build_window_analysis.py # Stage 6 window-function tables
 python src/build_charts.py         # README charts (needs matplotlib)
-python -m pytest tests/ -q       # 60 integrity + analysis tests
+python -m pytest tests/ -q       # 68 integrity + analysis tests
 ```
