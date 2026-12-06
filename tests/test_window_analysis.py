@@ -137,7 +137,7 @@ def test_repeat_gap_buckets(db):
         orders.sort()
         g = days_between(orders[0][0], orders[1][0])
         if g < 1:
-            b = "same day"
+            b = "under 24 hours"
         elif g <= 30:
             b = "1-30 days"
         elif g <= 90:
@@ -151,7 +151,7 @@ def test_repeat_gap_buckets(db):
     assert {r["gap_bucket"]: int(r["repeat_customers"]) for r in rows} == dict(counts)
     assert sum(float(r["pct_of_repeat_customers"]) for r in rows) == pytest.approx(100, abs=0.3)
     assert [r["gap_bucket"] for r in rows] == [
-        b for b in ["same day", "1-30 days", "31-90 days", "91-180 days", "over 180 days"]
+        b for b in ["under 24 hours", "1-30 days", "31-90 days", "91-180 days", "over 180 days"]
         if b in counts]
 
 

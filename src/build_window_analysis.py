@@ -108,7 +108,7 @@ gaps AS (
 )
 SELECT
     CASE
-        WHEN gap_days < 1 THEN 'same day'
+        WHEN gap_days < 1 THEN 'under 24 hours'
         WHEN gap_days <= 30 THEN '1-30 days'
         WHEN gap_days <= 90 THEN '31-90 days'
         WHEN gap_days <= 180 THEN '91-180 days'

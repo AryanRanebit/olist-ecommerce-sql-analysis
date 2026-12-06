@@ -43,8 +43,8 @@ results needs a second CTE.
 - Stage 4 found about 3% of customers order again. This table asks how soon.
 - `customer_unique_id` is the person. `customer_id` changes with every order, so grouping on it would find no repeat buyers.
 - Keeping `rn = 2` leaves one row per repeat customer, with the gap from `LAG` of the purchase time.
-- Finding, among 2,801 repeat customers: 30.5% placed the second order on the same day, 20.0% within 30 days, 17.7% in 31-90 days, 14.6% in 91-180 days, 17.3% after 180 days.
-- Hypothesis, not tested here: a same-day second order is more likely a split basket than loyalty. If so, true repeat buying is lower than the 3% in stage 4 suggests. Checking would need basket or payment data to confirm the orders belong together.
+- Finding, among 2,801 repeat customers: 30.5% placed the second order within 24 hours of the first (the gap is measured in hours, not calendar dates), 20.0% within 30 days, 17.7% in 31-90 days, 14.6% in 91-180 days, 17.3% after 180 days.
+- Hypothesis, not tested here: a second order within 24 hours is more likely a split basket than loyalty. If so, true repeat buying is lower than the 3% in stage 4 suggests. Checking would need basket or payment data to confirm the orders belong together.
 
 ## 4. Median delivery time per state (`ROW_NUMBER` + `COUNT OVER`)
 
