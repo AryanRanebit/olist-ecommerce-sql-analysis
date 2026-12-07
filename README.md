@@ -45,6 +45,14 @@ late on 19.0% of orders but causes 14.3% of all late orders.
 ![Review score vs lateness](docs/charts/review_vs_lateness.png)
 ![Segment revenue share](docs/charts/segment_revenue_share.png)
 
+## Interactive dashboard
+
+A self-contained, offline HTML dashboard (Python + Plotly, not Power BI or Looker Studio) built from the same SQL results: [docs/dashboard/olist_dashboard.html](docs/dashboard/olist_dashboard.html). Download it and open it in a browser. It has period, state and category filters, KPI cards with period-over-period deltas, a state map, and a cohort repeat-purchase view.
+
+![Dashboard summary page](docs/dashboard/screenshots/summary.png)
+
+Notes: the dashboard counts 96,470 delivered orders that have a delivery date (the 8 without one are excluded), so its order-level late rate is 8.1%, against 8.0% at seller-order level in the SQL results. The segment, cohort and repeat-gap views are not affected by the filters. The HTML is about 8.7 MB because it embeds the Plotly library and the data. Rebuild: `python src/dashboard/prep.py && python src/dashboard/build.py`.
+
 ## SQL techniques used
 
 - CTEs and multi-table joins across orders, items, customers, products,
