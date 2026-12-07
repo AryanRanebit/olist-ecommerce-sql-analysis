@@ -1,0 +1,160 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Olist E-commerce Analytics</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>/*PLOTLY*/</script>
+<style>
+:root{--navy:#14304f;--blue:#2563eb;--teal:#0f9d8a;--amber:#f59e0b;--red:#dc2626;--bg:#f1f4f9;--ink:#1e293b;--mut:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;height:100vh;overflow:hidden}
+nav{width:220px;background:linear-gradient(180deg,#14304f,#0e2238);color:#fff;flex-shrink:0;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;padding:0 18px 4px;font-weight:700;font-size:16px}.brand svg{width:26px;height:26px}
+nav small{display:block;padding:0 18px 18px;opacity:.6;font-size:11px}
+nav a{display:flex;align-items:center;gap:10px;padding:11px 18px;color:#cbd5e1;font-size:13.5px;cursor:pointer;border-left:3px solid transparent;transition:.2s}
+nav a svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav a:hover{background:#ffffff14;color:#fff}nav a.on{background:#ffffff1f;color:#fff;border-left-color:var(--amber);font-weight:600}
+.side-note{position:absolute;bottom:12px;width:220px;padding:0 18px;font-size:10.5px;opacity:.55;line-height:1.4}
+.wrap{flex:1;display:flex;flex-direction:column;min-width:0}
+header{background:#fff;padding:10px 24px;display:flex;align-items:center;gap:14px;box-shadow:0 1px 3px #0001;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;margin-right:auto;color:var(--navy)}
+.seg{display:flex;background:#eef2f7;border-radius:8px;padding:3px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:6px;font-size:12.5px;cursor:pointer;color:var(--mut);transition:.2s}
+.seg button.on{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 1px 3px #0002}
+select{border:1px solid #d5dce6;border-radius:8px;padding:7px 10px;font-size:12.5px;background:#fff;color:var(--ink)}
+.rst{border:0;background:none;color:var(--blue);font-size:12.5px;cursor:pointer}
+main{flex:1;overflow:auto;padding:16px 24px 24px}
+.pg{display:none;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}.pg.on{display:block}.pg.show{opacity:1;transform:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+.k{background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px #0001;display:flex;gap:10px;transition:transform .2s,box-shadow .2s}
+.k:hover{transform:translateY(-2px);box-shadow:0 6px 14px #0002}
+.ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ic svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.9}
+.kv{font-size:23px;font-weight:700;color:var(--navy);line-height:1.1}.kl{font-size:11.5px;color:var(--mut);margin-top:2px}
+.dl{font-size:11px;margin-top:3px;font-weight:600}.up{color:#16a34a}.dn{color:var(--red)}.na{color:#94a3b8;font-weight:400}
+.grid{display:grid;gap:12px;margin-bottom:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:2fr 1fr}.g1{grid-template-columns:1fr}
+.card{background:#fff;border-radius:10px;padding:8px 10px 4px;box-shadow:0 1px 3px #0001;min-width:0;transition:box-shadow .2s}.card:hover{box-shadow:0 4px 12px #0002}
+.card h3{margin:6px 8px 0;font-size:13px;color:var(--navy)}.card .sub{margin:0 8px;font-size:11px;color:var(--mut)}
+.ins{background:linear-gradient(90deg,#fff8e8,#fff);border-left:4px solid var(--amber);border-radius:10px;padding:12px 16px;margin-bottom:12px;box-shadow:0 1px 3px #0001}
+.ins>b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#b45309;margin-bottom:4px}.ins div{font-size:13.5px;line-height:1.5}
+.foot{font-size:10.5px;color:var(--mut);margin-top:4px}
+.tag{display:inline-block;font-size:10px;background:#e0e7ff;color:#3730a3;border-radius:4px;padding:1px 6px;margin-left:6px;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<nav><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="6" width="4" height="15"/><rect x="17" y="3" width="4" height="18"/></svg>Olist Analytics</div>
+<small>Brazilian e-commerce, 2016-2018</small><div id="navl"></div>
+<div class="side-note">Built with Python + Plotly from SQL results. Data: Olist (Kaggle, CC BY-NC-SA 4.0). Not Power BI or Looker Studio.</div></nav>
+<div class="wrap"><header><h1 id="ttl">Summary</h1>
+<div class="seg" id="per"></div><select id="fs"></select><select id="fc"></select><button class="rst" id="rs">Reset filters</button></header>
+<main id="main"></main></div>
+<script>
+const D=/*DATA*/;const SEG=/*SEG*/;const GAP=/*GAP*/;
+const ICON={rev:'<path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>',ord:'<path d="M6 2l-3 4v14h18V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/>',aov:'<path d="M3 3v18h18M7 15l4-4 3 3 5-6"/>',late:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',star:'<path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.8 6.600 21.500l1.700-7.200L3 9.600 10 9z"/>',truck:'<path d="M1 3h13v13H1zM14 8h5l3 3v5h-8zM5.500 21a2 2 0 100-4 2 2 0 000 4zM18.500 21a2 2 0 100-4 2 2 0 000 4z"/>',user:'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/>',rep:'<path d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/>',pct:'<path d="M19 5L5 19M6.500 9a2.500 2.500 0 100-5 2.500 2.500 0 000 5zM17.500 20a2.500 2.500 0 100-5 2.500 2.500 0 000 5z"/>'};
+const COL={blue:'#2563eb',teal:'#0f9d8a',amber:'#f59e0b',red:'#dc2626',slate:'#64748b',navy:'#14304f'};
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ml=i=>{const y=2016+Math.floor((i-1)/12),m=(i-1)%12;return MN[m]+' '+String(y).slice(2)};
+const N=D.m.length;
+const PERS=[['All time',9,32,null],['2017',13,24,null],['2018 YTD',25,32,[13,20]],['Last 6M',27,32,[21,26]],['Last 3M',30,32,[27,29]]];
+let st={p:0,s:-1,c:-1,page:0};
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const mon=(v)=>'R$ '+(v>=1e6?fmt(v/1e6,2)+'M':v>=1e3?fmt(v/1e3,0)+'K':fmt(v));
+function sel(a,b){const r=[];for(let i=0;i<N;i++){if(D.m[i]<a||D.m[i]>b)continue;if(st.s>=0&&D.s[i]!=st.s)continue;if(st.c>=0&&D.c[i]!=st.c)continue;r.push(i)}return r}
+function kp(ix){let n=ix.length,rev=0,fr=0,late=0,dd=0,rs=0,rn=0;const cu=new Set();let rep=new Set();
+ for(const i of ix){rev+=D.rev[i];fr+=D.fr[i];if(D.ld[i]>0)late++;dd+=D.dd[i];if(D.rs[i]>0){rs+=D.rs[i];rn++}cu.add(D.cu[i]);if(D.oc[i]>1)rep.add(D.cu[i])}
+ return{n,rev,aov:n?rev/n:0,late:n?100*late/n:0,rs:rn?rs/rn:0,dd:n?dd/n:0,cu:cu.size,rep:cu.size?100*rep.size/cu.size:0,fr:rev+fr?100*fr/(rev+fr):0}}
+function cur(){const P=PERS[st.p];return sel(P[1],P[2])}
+function prev(){const P=PERS[st.p];return P[3]?sel(P[3][0],P[3][1]):null}
+// KPI
+function kcard(l,v,f,ic,color,k,good,pv,dec){const id='kv'+Math.random().toString(36).slice(2,8);let d='<span class="na">no prior period</span>';
+ if(k=='rep')d='<span class="na">ordered again at any time</span>';else if(pv!==null&&pv!==undefined&&pv[k]){const isP=f=='pct';const ch=isP?(v-pv[k]):(v-pv[k])/pv[k]*100;const up=ch>=0;const g=good==1?up:!up;d=`<span class="${g?'up':'dn'}">${up?'\u25B2':'\u25BC'} ${fmt(Math.abs(ch),1)}${isP?' pp':'%'}</span> <span class="na">vs prior period</span>`}
+ return `<div class="k"><div class="ic" style="background:${color}"><svg viewBox="0 0 24 24">${ICON[ic]}</svg></div><div><div class="kv" data-v="${v}" data-f="${f}" data-d="${dec||0}">0</div><div class="kl">${l}</div><div class="dl">${d}</div></div></div>`}
+const F={mon:v=>mon(v),int:v=>fmt(v),pct:(v)=>fmt(v,1)+'%',d1:v=>fmt(v,1)+' days',s2:v=>fmt(v,2)+' / 5',rs:v=>'R$ '+fmt(v,0)};
+function countUp(root){root.querySelectorAll('.kv').forEach(e=>{const v=+e.dataset.v,f=F[e.dataset.f];if(STATIC){e.textContent=f(v);return}const t0=performance.now(),T=700;(function s(t){const p=Math.min(1,(t-t0)/T),q=1-Math.pow(1-p,3);e.textContent=f(v*q);if(p<1)requestAnimationFrame(s);else e.textContent=f(v)})(t0)})}
+function kpiRow(list,c,p){const pk=p?kp(p):null;const k=kp(c);return '<div class="kpis">'+list.map(([l,key,f,ic,col,good,dec])=>kcard(l,k[key],f,ic,col,key,good,pk,dec)).join('')+'</div>'}
+const TRA={transition:{duration:450,easing:'cubic-in-out'}};
+const L=(o={})=>Object.assign({margin:{l:48,r:14,t:10,b:70},font:{family:'Inter,Segoe UI,Arial',size:11,color:'#334155'},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',height:280,hoverlabel:{bgcolor:'#14304f',font:{color:'#fff'}},xaxis:{gridcolor:'#eef2f7',zeroline:false},yaxis:{gridcolor:'#eef2f7',zeroline:false},legend:{orientation:'h',y:1.12}},o);
+const CFG={displayModeBar:false,responsive:true};
+const STATIC=/s/.test(location.hash.replace(/p\d/,''));if(STATIC)document.documentElement.insertAdjacentHTML('beforeend','<style>*{transition:none!important}.pg{opacity:1!important;transform:none!important}</style>');
+function zero(d){return d.map(t=>{const c=Object.assign({},t);if(t.type=='bar'){if(t.orientation=='h')c.x=t.x.map(()=>0);else c.y=t.y.map(()=>0)}else if(t.type=='scatter'&&t.mode!='markers'&&t.y)c.y=t.y.map(()=>0);return c})}
+function draw(id,data,lay){lay.transition={duration:600,easing:'cubic-in-out'};if(STATIC){Plotly.react(id,data,lay,CFG);return}
+ Plotly.newPlot(id,zero(data),lay,CFG).then(()=>setTimeout(()=>Plotly.react(id,data,lay,CFG),40))}
+function bymonth(ix,fn){const m={};for(const i of ix){(m[D.m[i]]=m[D.m[i]]||[]).push(i)}const ks=Object.keys(m).map(Number).filter(k=>m[k].length>=30).sort((a,b)=>a-b);return ks.map(k=>[k,fn(m[k])])}
+function bycat(ix,key){const g={};for(const i of ix){const k=D[key][i];(g[k]=g[k]||[]).push(i)}return g}
+const card=(id,t,s,h)=>`<div class="card"><h3>${t}</h3><div class="sub">${s||''}</div><div id="${id}" style="height:${h||280}px"></div></div>`;
+const ins=t=>`<div class="ins"><b>Key insight</b><div>${t}</div></div>`;
+const foot='<div class="foot">Source: Olist public dataset, SQL results in github.com/AryanRanebit/olist-ecommerce-sql-analysis. Months with fewer than 30 orders are hidden in trend charts. Delivered orders with a delivery date (96,470; 8 delivered orders without a date are excluded). Association, not causation.</div>';
+// tile map
+const GRID={RR:[0,2],AP:[0,4],AM:[1,1],PA:[1,3],MA:[1,4],CE:[1,5],RN:[1,6],AC:[2,0],RO:[2,1],MT:[2,2],TO:[2,3],PI:[2,4],PB:[2,6],MS:[3,2],GO:[3,3],DF:[3,4],BA:[3,5],PE:[3,6],SP:[4,3],MG:[4,4],ES:[4,5],AL:[4,6],PR:[5,3],RJ:[5,4],SE:[5,6],SC:[6,3],RS:[7,3]};
+function tile(id,ix,metric){const R=8,C=7;const z=Array.from({length:R},()=>Array(C).fill(null)),tx=z.map(r=>r.map(()=>'')),hv=z.map(r=>r.map(()=>''));
+ const g=bycat(ix,'s');for(const [si,list] of Object.entries(g)){const s=D.ST[si],[r,c]=GRID[s];const k=kp(list);const v=metric=='dd'?k.dd:metric=='late'?k.late:k.fr;z[r][c]=v;tx[r][c]=s+'<br>'+fmt(v,1);hv[r][c]=`<b>${s}</b><br>Orders: ${fmt(k.n)}<br>Avg delivery: ${fmt(k.dd,1)} days<br>Late: ${fmt(k.late,1)}%<br>Freight share: ${fmt(k.fr,1)}%`}
+ const cs=metric=='dd'?'YlOrRd':metric=='late'?'Reds':'Blues';
+ draw(id,[{type:'heatmap',z,text:tx,texttemplate:'%{text}',customdata:hv,hovertemplate:'%{customdata}<extra></extra>',colorscale:cs,xgap:3,ygap:3,showscale:true,colorbar:{thickness:10,len:.8},hoverongaps:false}],L({height:340,margin:{l:6,r:6,t:6,b:6},xaxis:{visible:false},yaxis:{visible:false,autorange:'reversed',scaleanchor:'x'}}))}
+let tmetric='dd';
+function pageSummary(c,p){const k=kp(c),P=PERS[st.p];
+ let h=kpiRow([['Revenue','rev','mon','rev',COL.blue,1],['Delivered orders','n','int','ord',COL.teal,1],['Avg order value','aov','rs','aov',COL.navy,1],['Late deliveries','late','pct','late',COL.red,0,1],['Avg review score','rs','s2','star',COL.amber,1,2],['Customers who reordered','rep','pct','rep',COL.slate,1,1]],c,p);
+ h+=ins(summaryInsight(c));
+ h+=`<div class="grid g3">${card('c1','Revenue and orders by month','Bars: revenue (R$). Line: delivered orders')}${card('c2','Review score by delivery timing','Average review score per lateness bucket')}</div>`;
+ h+=`<div class="grid g2">${card('c3','Late delivery rate by month','% of delivered orders later than the estimate')}${card('c4','Top 8 states by revenue','R$ million')}</div>`+foot;return h}
+function summaryInsight(c){const lb=lateBuckets(c);const on=lb[0],late=c.filter(i=>D.ld[i]>0);const k=kp(c);const rl=kp(late);
+ const o=kp(c.filter(i=>D.ld[i]<=0));return `In this view, orders delivered on time or early average a review score of <b>${fmt(o.rs,2)}</b>, late orders average <b>${fmt(rl.rs,2)}</b>. Only <b>${fmt(k.rep,1)}%</b> of customers have ever ordered again, so growth here comes mostly from new customers. (Association, not proven cause.)`}
+function lateBuckets(c){return c}
+function charts1(c){const mm=bymonth(c,l=>({r:l.reduce((a,i)=>a+D.rev[i],0),n:l.length,late:100*l.filter(i=>D.ld[i]>0).length/l.length}));
+ draw('c1',[{type:'bar',x:mm.map(a=>ml(a[0])),y:mm.map(a=>a[1].r),name:'Revenue (R$)',marker:{color:COL.blue},hovertemplate:'%{x}<br>R$ %{y:,.0f}<extra></extra>'},{type:'scatter',mode:'lines+markers',x:mm.map(a=>ml(a[0])),y:mm.map(a=>a[1].n),name:'Orders',yaxis:'y2',line:{color:COL.amber,width:2.5},hovertemplate:'%{x}<br>%{y:,} orders<extra></extra>'}],L({yaxis:{gridcolor:'#eef2f7',tickformat:'.2s',rangemode:'tozero'},yaxis2:{overlaying:'y',side:'right',showgrid:false,tickformat:',.0f',rangemode:'tozero'},margin:{l:48,r:56,t:10,b:70}}));
+ const b=[['On time or early',x=>x<=0],['1-7 days late',x=>x>=1&&x<=7],['8-14 days late',x=>x>=8&&x<=14],['15-30 days late',x=>x>=15&&x<=30],['30+ days late',x=>x>30]].map(([n,f])=>{const l=c.filter(i=>f(D.ld[i]));const k=kp(l);return[n,k.rs,l.length]});
+ draw('c2',[{type:'bar',x:b.map(a=>a[0]),y:b.map(a=>a[1]),marker:{color:[COL.teal,COL.amber,COL.red,COL.red,COL.red]},text:b.map(a=>fmt(a[1],2)),textposition:'outside',customdata:b.map(a=>a[2]),hovertemplate:'%{x}<br>Avg score %{y:.2f}<br>%{customdata:,} orders<extra></extra>'}],L({yaxis:{range:[0,5.2],gridcolor:'#eef2f7'}}));
+ draw('c3',[{type:'scatter',mode:'lines+markers',x:mm.map(a=>ml(a[0])),y:mm.map(a=>a[1].late),fill:'tozeroy',fillcolor:'#dc262614',line:{color:COL.red,width:2.5},hovertemplate:'%{x}<br>%{y:.1f}% late<extra></extra>'}],L({yaxis:{ticksuffix:'%',gridcolor:'#eef2f7'}}));
+ const g=bycat(c,'s');const sr=Object.entries(g).map(([s,l])=>[D.ST[s],l.reduce((a,i)=>a+D.rev[i],0)]).sort((a,b)=>b[1]-a[1]).slice(0,8).reverse();
+ draw('c4',[{type:'bar',orientation:'h',x:sr.map(a=>a[1]/1e6),y:sr.map(a=>a[0]),marker:{color:COL.teal},hovertemplate:'%{y}: R$ %{x:.2f}M<extra></extra>'}],L({margin:{l:40,r:14,t:10,b:30}}))}
+function pageSales(c,p){let h=kpiRow([['Revenue','rev','mon','rev',COL.blue,1],['Delivered orders','n','int','ord',COL.teal,1],['Avg order value','aov','rs','aov',COL.navy,1],['Freight share of spend','fr','pct','pct',COL.slate,0,1]],c,p);
+ const k=kp(c);const g=bycat(c,'c');const t=Object.entries(g).map(([i,l])=>[D.CAT[i],l.reduce((a,j)=>a+D.rev[j],0)]).sort((a,b)=>b[1]-a[1]);const tot=t.reduce((a,b)=>a+b[1],0);const top3=t.slice(0,3);
+ h+=ins(top3.length?`The top 3 categories (${top3.map(a=>a[0].replace(/_/g,' ')).join(', ')}) bring <b>${fmt(100*top3.reduce((a,b)=>a+b[1],0)/tot,1)}%</b> of revenue in this view. Average order value is <b>R$ ${fmt(k.aov,0)}</b>.`:'No orders for this filter.');
+ h+=`<div class="grid g2">${card('s1','Monthly revenue','R$ per month')}${card('s2','Average order value by month','R$ per delivered order')}</div><div class="grid g2">${card('s3','Top 10 categories by revenue','Category = highest-priced item in the order','340')}${card('s4','Revenue by state','Top 10, R$ million','340')}</div>`+foot;return h}
+function chartsSales(c){const mm=bymonth(c,l=>({r:l.reduce((a,i)=>a+D.rev[i],0),n:l.length}));
+ draw('s1',[{type:'scatter',x:mm.map(a=>ml(a[0])),y:mm.map(a=>a[1].r),fill:'tozeroy',fillcolor:'#2563eb22',line:{color:COL.blue,width:2.5},hovertemplate:'%{x}<br>R$ %{y:,.0f}<extra></extra>'}],L({yaxis:{tickformat:'.2s',gridcolor:'#eef2f7'}}));
+ draw('s2',[{type:'scatter',mode:'lines+markers',x:mm.map(a=>ml(a[0])),y:mm.map(a=>a[1].r/a[1].n),line:{color:COL.navy,width:2.5},hovertemplate:'%{x}<br>R$ %{y:.0f}<extra></extra>'}],L({yaxis:{gridcolor:'#eef2f7',rangemode:'tozero'}}));
+ const t=Object.entries(bycat(c,'c')).map(([i,l])=>[D.CAT[i].replace(/_/g,' '),l.reduce((a,j)=>a+D.rev[j],0)]).sort((a,b)=>b[1]-a[1]).slice(0,10).reverse();
+ draw('s3',[{type:'bar',orientation:'h',x:t.map(a=>a[1]/1e6),y:t.map(a=>a[0]),marker:{color:COL.blue},hovertemplate:'%{y}: R$ %{x:.2f}M<extra></extra>'}],L({height:340,margin:{l:130,r:14,t:10,b:36}}));
+ const s=Object.entries(bycat(c,'s')).map(([i,l])=>[D.ST[i],l.reduce((a,j)=>a+D.rev[j],0)]).sort((a,b)=>b[1]-a[1]).slice(0,10).reverse();
+ draw('s4',[{type:'bar',orientation:'h',x:s.map(a=>a[1]/1e6),y:s.map(a=>a[0]),marker:{color:COL.teal},hovertemplate:'%{y}: R$ %{x:.2f}M<extra></extra>'}],L({height:340,margin:{l:40,r:14,t:10,b:30}}))}
+function pageDelivery(c,p){let h=kpiRow([['Late deliveries','late','pct','late',COL.red,0,1],['Avg delivery time','dd','d1','truck',COL.amber,0,1],['Avg review score','rs','s2','star',COL.teal,1,2],['Delivered orders','n','int','ord',COL.blue,1]],c,p);
+ const o=kp(c.filter(i=>D.ld[i]<=0)),l=kp(c.filter(i=>D.ld[i]>0));
+ h+=ins(`Late orders average <b>${fmt(l.rs,2)}</b> stars versus <b>${fmt(o.rs,2)}</b> for on-time orders, and take <b>${fmt(l.dd,1)}</b> days versus <b>${fmt(o.dd,1)}</b>. Click a tile on the map to filter by state.`);
+ h+=`<div class="grid g2"><div class="card"><h3>State map (tile grid)<span class="tag" id="mt"></span></h3><div class="sub"><span class="seg" style="display:inline-flex;margin:4px 0"><button data-m="dd">Delivery days</button><button data-m="late">Late %</button><button data-m="fr">Freight %</button></span></div><div id="d1" style="height:340px"></div></div>${card('d2','Delivery time distribution','Days from purchase to delivery','380')}</div><div class="grid g2">${card('d3','Late rate by month','% late')}${card('d4','Orders by lateness bucket','Count of delivered orders')}</div>`+foot;return h}
+function chartsDelivery(c){tile('d1',c,tmetric);document.querySelectorAll('[data-m]').forEach(b=>{b.className=b.dataset.m==tmetric?'on':'';b.style.cssText='border:0;background:'+(b.dataset.m==tmetric?'#fff':'none')+';padding:4px 9px;border-radius:6px;font-size:11px;cursor:pointer;'+(b.dataset.m==tmetric?'box-shadow:0 1px 3px #0002;font-weight:600':'');b.onclick=()=>{tmetric=b.dataset.m;chartsDelivery(cur())}});
+ const gd=document.getElementById('d1');if(!gd._c){gd._c=1;gd.on&&gd.on('plotly_click',e=>{const t=e.points[0].text||'';const s=D.ST.indexOf(t.split('<br>')[0]);if(s>=0){st.s=s;$('fs').value=s;render()}})}
+ draw('d2',[{type:'histogram',x:c.map(i=>Math.min(D.dd[i],60)),xbins:{start:0,end:60,size:2},marker:{color:COL.amber},hovertemplate:'%{x} days: %{y:,} orders<extra></extra>'}],L({height:380,xaxis:{title:'days (capped at 60)',gridcolor:'#eef2f7'}}));
+ const mm=bymonth(c,l=>100*l.filter(i=>D.ld[i]>0).length/l.length);
+ draw('d3',[{type:'scatter',mode:'lines+markers',x:mm.map(a=>ml(a[0])),y:mm.map(a=>a[1]),line:{color:COL.red,width:2.5},hovertemplate:'%{x}<br>%{y:.1f}%<extra></extra>'}],L({yaxis:{ticksuffix:'%',gridcolor:'#eef2f7'}}));
+ const b=[['On time or early',x=>x<=0],['1-7 late',x=>x>=1&&x<=7],['8-14 late',x=>x>=8&&x<=14],['15-30 late',x=>x>=15&&x<=30],['30+ late',x=>x>30]].map(([n,f])=>[n,c.filter(i=>f(D.ld[i])).length]);
+ draw('d4',[{type:'bar',x:b.map(a=>a[0]),y:b.map(a=>a[1]),marker:{color:[COL.teal,COL.amber,COL.red,COL.red,COL.red]},hovertemplate:'%{x}: %{y:,}<extra></extra>'}],L({yaxis:{type:'log',gridcolor:'#eef2f7',title:'log scale',tickvals:[1000,10000,100000],ticktext:['1K','10K','100K']}}))}
+function pageCust(c,p){let h=kpiRow([['Unique customers','cu','int','user',COL.blue,1],['Reordered (ever)','rep','pct','rep',COL.teal,1,1],['Avg order value','aov','rs','aov',COL.navy,1],['Avg review score','rs','s2','star',COL.amber,1,2]],c,p);
+ h+=ins(`<b>97.0%</b> of the 93,358 customers with a delivered order bought once. Of the 2,801 who came back, <b>30.5%</b> did so within 24 hours (likely a second basket, not loyalty). Big one-time spenders hold <b>52.3%</b> of revenue, so a win-back offer on them is the biggest lever. Cohort and segment views cover all customers (not filtered).`);
+ h+=`<div class="grid g3">${card('u1','Repeat purchase by first-order month (cohort)<span class="tag">not affected by filters</span>','% of cohort that ordered again N months later','330')}${card('u2','Time to second order<span class="tag">not affected by filters</span>','2,801 repeat customers, all data','330')}</div><div class="grid g2">${card('u3','Customers by segment<span class="tag">not affected by filters</span>','RFM-style segments from the repo, all data')}${card('u4','Revenue share by segment<span class="tag">not affected by filters</span>','% of revenue, all data')}</div>`+foot;return h}
+function chartsCust(){const C=D.coh;draw('u1',[{type:'heatmap',x:['M+1','M+2','M+3','M+4','M+5','M+6'],y:C.m.map((m,i)=>ml(m)+' (n='+fmt(C.n[i])+')'),z:C.z,colorscale:'Blues',texttemplate:'%{z:.2f}',hovertemplate:'%{y}<br>%{x}: %{z:.2f}% ordered again<extra></extra>',xgap:2,ygap:2,colorbar:{thickness:10,ticksuffix:'%'}}],L({height:330,margin:{l:130,r:10,t:6,b:30},yaxis:{autorange:'reversed'}}));
+ draw('u2',[{type:'bar',x:GAP.map(a=>a[0]),y:GAP.map(a=>a[1]),marker:{color:COL.amber},text:GAP.map(a=>a[2]+'%'),textposition:'outside',hovertemplate:'%{x}: %{y:,} customers<extra></extra>'}],L({height:330,yaxis:{range:[0,1000],gridcolor:'#eef2f7'}}));
+ const cs=[COL.amber,COL.blue,COL.slate,COL.teal,COL.red,COL.navy];
+ draw('u3',[{type:'bar',x:SEG.map(a=>a[0].replace(/_/g,' ')),y:SEG.map(a=>a[1]),marker:{color:cs},text:SEG.map(a=>a[2]+'%'),textposition:'outside',hovertemplate:'%{x}: %{y:,}<extra></extra>'}],L({yaxis:{range:[0,35000],gridcolor:'#eef2f7'}}));
+ draw('u4',[{type:'bar',x:SEG.map(a=>a[0].replace(/_/g,' ')),y:SEG.map(a=>a[3]),marker:{color:cs},text:SEG.map(a=>a[3]+'%'),textposition:'outside',hovertemplate:'%{x}: %{y}%<extra></extra>'}],L({yaxis:{range:[0,62],gridcolor:'#eef2f7'}}))}
+function pageCat(c,p){let h=kpiRow([['Revenue','rev','mon','rev',COL.blue,1],['Late deliveries','late','pct','late',COL.red,0,1],['Freight share of spend','fr','pct','pct',COL.slate,0,1],['Delivered orders','n','int','ord',COL.teal,1]],c,p);
+ const g=Object.entries(bycat(c,'c')).filter(([i,l])=>l.length>=100).map(([i,l])=>({n:D.CAT[i],k:kp(l)}));g.sort((a,b)=>b.k.late-a.k.late);
+ h+=ins(g.length?`Among categories with at least 100 orders in this view, <b>${g[0].n.replace(/_/g,' ')}</b> has the highest late rate (<b>${fmt(g[0].k.late,1)}%</b>) and <b>${g[g.length-1].n.replace(/_/g,' ')}</b> the lowest (<b>${fmt(g[g.length-1].k.late,1)}%</b>). Bubble size = revenue.`:'Not enough orders per category for this filter.');
+ h+=`<div class="grid g2">${card('k1','Revenue vs late rate by category','Categories with 100+ orders in view; bubble = revenue','380')}${card('k2','Freight share by category','Freight / (items + freight), top 12 by revenue','380')}</div>`+foot;return h}
+function chartsCat(c){const g=Object.entries(bycat(c,'c')).map(([i,l])=>({n:D.CAT[i].replace(/_/g,' '),k:kp(l)}));const big=g.filter(a=>a.k.n>=100);
+ draw('k1',[{type:'scatter',mode:'markers',x:big.map(a=>a.k.rev/1e6),y:big.map(a=>a.k.late),text:big.map(a=>a.n),marker:{size:big.map(a=>Math.max(8,Math.sqrt(a.k.rev)/18)),color:big.map(a=>a.k.late),colorscale:'YlOrRd',opacity:.8,line:{color:'#fff',width:1}},hovertemplate:'<b>%{text}</b><br>Revenue R$ %{x:.2f}M<br>Late %{y:.1f}%<extra></extra>'}],L({height:380,xaxis:{title:'Revenue (R$ million, log scale)',type:'log',gridcolor:'#eef2f7',tickvals:[0.01,0.03,0.1,0.3,1],ticktext:['0.01','0.03','0.1','0.3','1']},yaxis:{title:'% late',gridcolor:'#eef2f7'}}));
+ const t=g.sort((a,b)=>b.k.rev-a.k.rev).slice(0,12).reverse();
+ draw('k2',[{type:'bar',orientation:'h',x:t.map(a=>a.k.fr),y:t.map(a=>a.n),marker:{color:COL.slate},hovertemplate:'%{y}: %{x:.1f}%<extra></extra>'}],L({height:380,margin:{l:130,r:14,t:10,b:36},xaxis:{ticksuffix:'%',gridcolor:'#eef2f7'}}))}
+const PAGES=[['Summary','M3 12l9-9 9 9M5 10v10h14V10',pageSummary,charts1],['Sales','M3 3v18h18M7 15l4-4 3 3 5-6',pageSales,chartsSales],['Delivery','M1 3h13v13H1zM14 8h5l3 3v5h-8z',pageDelivery,chartsDelivery],['Customers','M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z',pageCust,chartsCust],['Categories & Freight','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',pageCat,chartsCat]];
+function render(first){const c=cur(),p=prev();const pg=PAGES[st.page];const main=$('main');
+ if(!c.length){main.innerHTML='<div class="ins"><div>No orders match these filters.</div></div>';return}
+ main.innerHTML='<div class="pg on" id="pgc">'+pg[2](c,p)+'</div>';$('ttl').textContent=pg[0];
+ pg[3](c);countUp(main);(STATIC?$('pgc').classList.add('show'):requestAnimationFrame(()=>requestAnimationFrame(()=>$('pgc').classList.add('show'))));
+ document.querySelectorAll('#navl a').forEach((a,i)=>a.classList.toggle('on',i==st.page));document.querySelectorAll('#per button').forEach((b,i)=>b.classList.toggle('on',i==st.p));
+ if(st.page==2){const gd=$('d1');gd.on('plotly_click',e=>{const s=D.ST.indexOf((e.points[0].text||'').split('<br>')[0]);if(s>=0){st.s=s;$('fs').value=s;render()}})}}
+// init
+$('navl').innerHTML=PAGES.map((p,i)=>`<a><svg viewBox="0 0 24 24"><path d="${p[1]}"/></svg>${p[0]}</a>`).join('');
+document.querySelectorAll('#navl a').forEach((a,i)=>a.onclick=()=>{st.page=i;location.hash='p'+i;render()});
+$('per').innerHTML=PERS.map((p,i)=>`<button>${p[0]}</button>`).join('');document.querySelectorAll('#per button').forEach((b,i)=>b.onclick=()=>{st.p=i;render()});
+$('fs').innerHTML='<option value="-1">All states</option>'+D.ST.map((s,i)=>`<option value="${i}">${s}</option>`).join('');
+$('fc').innerHTML='<option value="-1">All categories</option>'+D.CAT.map((s,i)=>`<option value="${i}">${s.replace(/_/g,' ')}</option>`).join('');
+$('fs').onchange=e=>{st.s=+e.target.value;render()};$('fc').onchange=e=>{st.c=+e.target.value;render()};
+$('rs').onclick=()=>{st={p:0,s:-1,c:-1,page:st.page};$('fs').value=-1;$('fc').value=-1;render()};
+const h=location.hash.match(/p(\d)/);if(h)st.page=+h[1];const q=location.hash.match(/f(\d)/);if(q)st.p=+q[1];
+render();
+</script></body></html>
