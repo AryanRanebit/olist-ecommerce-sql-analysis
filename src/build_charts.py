@@ -93,9 +93,45 @@ def seller_lateness_distribution():
     save(fig, "seller_lateness.png")
 
 
+def payment_instalments():
+    """Two panels: instalments track basket size, not satisfaction."""
+    rows = read("installment_summary.csv")
+    bands = [r["band"] for r in rows]
+    aov = [float(r["avg_order_value"]) for r in rows]
+    reviews = [float(r["avg_review_score"]) for r in rows]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
+
+    bars = ax1.bar(bands, aov, color=BLUE)
+    for b, v in zip(bars, aov):
+        ax1.text(b.get_x() + b.get_width() / 2, v + 6, f"R$ {v:,.0f}",
+                 ha="center", fontsize=8)
+    ax1.set_ylabel("Average order value (BRL)")
+    ax1.set_xlabel("Instalments")
+    ax1.set_title("Basket size rises with instalments")
+    ax1.set_ylim(0, max(aov) * 1.18)
+
+    within = read("installment_review_within_value.csv")
+    for band, colour, marker in [("100-300", BLUE, "o"), ("500+", RED, "s")]:
+        points = [(r["installment_band"], float(r["avg_review_score"]))
+                  for r in within if r["value_band"] == band
+                  and r["installment_band"] != "13+"]
+        order = [b for b in bands if b in [p[0] for p in points]]
+        ys = [dict(points)[b] for b in order]
+        ax2.plot(order, ys, marker=marker, color=colour, label=f"order value R$ {band}")
+    ax2.set_ylim(3.6, 4.3)
+    ax2.set_xlabel("Instalments")
+    ax2.set_ylabel("Average review score")
+    ax2.set_title("Inside a value band, instalments barely move reviews")
+    ax2.legend(fontsize=8)
+
+    save(fig, "payment_instalments.png")
+
+
 if __name__ == "__main__":
     monthly_revenue()
     review_vs_lateness()
     segment_revenue_share()
     seller_lateness_distribution()
-    print("wrote 4 charts to", OUT)
+    payment_instalments()
+    print("wrote 5 charts to", OUT)

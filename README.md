@@ -2,7 +2,7 @@
 
 SQL analysis of the Brazilian e-commerce dataset (Kaggle Olist): revenue categories, delivery trends, customer ratings, customer segmentation and late-delivery sources.
 
-**Status: complete - six analysis stages plus final recommendations.**
+**Status: complete - seven analysis stages plus final recommendations.**
 
 - Stage 1 (done): reproducible data pipeline - fetch the nine Olist CSVs,
   load them into a local SQLite database (`data/processed/olist.db`) and run
@@ -27,23 +27,33 @@ SQL analysis of the Brazilian e-commerce dataset (Kaggle Olist): revenue categor
   order, median delivery time per state (68 passing tests). Methods,
   findings and interview practice questions:
   [docs/stage6-window-functions.md](docs/stage6-window-functions.md).
+- Stage 7 (done): payment behaviour - 75.4% of orders pay by credit card
+  (78.4% of value); instalments track basket size (average order value
+  R$ 121 at one payment to R$ 416 at 13+), and the apparent review decline
+  with instalments disappears inside an order-value band, so it is basket
+  size, not payment terms. Payments reconcile with items + freight for
+  99.6% of orders (76 passing tests). Methods and findings:
+  [docs/stage7-payments.md](docs/stage7-payments.md).
 - Final findings and recommendations:
   [docs/final-recommendations.md](docs/final-recommendations.md).
 
 ## Summary
 
 Analysis of ~100k real Olist marketplace orders (2016-2018) in SQL on
-SQLite, built as a reproducible pipeline with 60 independent tests. Main
+SQLite, built as a reproducible pipeline with 76 independent tests. Main
 findings: R$ 13.22M delivered revenue with a Black Friday 2017 peak;
 orders delivered 8-30 days late average 1.6-1.8 stars against 4.29
 on time; 97% of customers order only once; the worst tenth of sellers is
-late on 19.0% of orders but causes 14.3% of all late orders.
+late on 19.0% of orders but causes 14.3% of all late orders; credit card
+carries 78.4% of payment value, and instalments follow basket size rather
+than explaining lower review scores.
 
 ## Charts
 
 ![Monthly revenue](docs/charts/monthly_revenue.png)
 ![Review score vs lateness](docs/charts/review_vs_lateness.png)
 ![Segment revenue share](docs/charts/segment_revenue_share.png)
+![Instalments and basket size](docs/charts/payment_instalments.png)
 
 ## Interactive dashboard
 
@@ -94,6 +104,7 @@ python src/build_time_freight.py # trend, freight and lateness tables
 python src/build_segmentation.py   # customer segmentation tables
 python src/build_lateness.py       # seller and category lateness tables
 python src/build_window_analysis.py # Stage 6 window-function tables
+python src/build_payments.py       # Stage 7 payment behaviour tables
 python src/build_charts.py         # README charts (needs matplotlib)
-python -m pytest tests/ -q       # 68 integrity + analysis tests
+python -m pytest tests/ -q       # 76 integrity + analysis tests
 ```
