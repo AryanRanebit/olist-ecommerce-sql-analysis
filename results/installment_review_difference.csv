@@ -1,0 +1,3 @@
+value_band,single_payment_orders,single_payment_avg,seven_to_twelve_orders,seven_to_twelve_avg,difference,diff_ci95_low,diff_ci95_high,diff_clear_of_zero
+100-300,15537,4.07,6266,4.02,0.05,0.01,0.09,yes
+500+,1032,3.85,2067,3.91,-0.06,-0.17,0.05,no

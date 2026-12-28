@@ -128,10 +128,37 @@ def payment_instalments():
     save(fig, "payment_instalments.png")
 
 
+def review_lateness_ci():
+    """Same claim as review_vs_lateness.png, with 95% bootstrap intervals."""
+    rows = read("review_lateness_ci.csv")
+    labels = [r["delivery_bucket"] for r in rows]
+    means = [float(r["avg_review_score"]) for r in rows]
+    lows = [float(r["ci95_low"]) for r in rows]
+    highs = [float(r["ci95_high"]) for r in rows]
+    n = [int(r["reviews"]) for r in rows]
+    err_low = [m - l for m, l in zip(means, lows)]
+    err_high = [h - m for m, h in zip(means, highs)]
+
+    fig, ax = plt.subplots(figsize=(9, 4.4))
+    colours = [BLUE] + [RED] * (len(rows) - 1)
+    bars = ax.bar(labels, means, color=colours,
+                  yerr=[err_low, err_high], capsize=5,
+                  error_kw={"ecolor": "#333333", "lw": 1})
+    for bar, m, lo, hi, count in zip(bars, means, lows, highs, n):
+        ax.text(bar.get_x() + bar.get_width() / 2, hi + 0.08,
+                f"{m:.2f}\n[{lo:.2f}, {hi:.2f}]\nn={count:,}",
+                ha="center", fontsize=7.5)
+    ax.set_ylim(0, 5.4)
+    ax.set_ylabel("Average review score")
+    ax.set_title("Every late bucket sits clearly below on-time (95% bootstrap intervals)")
+    save(fig, "review_lateness_ci.png")
+
+
 if __name__ == "__main__":
     monthly_revenue()
     review_vs_lateness()
     segment_revenue_share()
     seller_lateness_distribution()
     payment_instalments()
-    print("wrote 5 charts to", OUT)
+    review_lateness_ci()
+    print("wrote 6 charts to", OUT)

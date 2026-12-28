@@ -1,0 +1,6 @@
+delivery_bucket,reviews,avg_review_score,ci95_low,ci95_high,diff_vs_on_time,diff_ci95_low,diff_ci95_high,diff_clear_of_zero
+on time or early,88653,4.29,4.29,4.3,0.0,-0.01,0.01,no
+1-7 days late,4428,3.18,3.13,3.23,-1.11,-1.16,-1.06,yes
+8-14 days late,1758,1.75,1.69,1.81,-2.54,-2.6,-2.48,yes
+15-30 days late,1169,1.62,1.55,1.68,-2.68,-2.74,-2.61,yes
+over 30 days late,345,2.02,1.87,2.18,-2.27,-2.43,-2.11,yes

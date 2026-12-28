@@ -61,32 +61,38 @@ ORDER BY freight_pct_of_order_value DESC;
 # lexicographic comparison with the estimated date is a valid on/before
 # check (see src/build_dataset.py). Buckets are fixed and exhaustive, so a
 # bucket with zero reviews would still appear (with NULL averages).
-LATENESS_SQL = """
+# One review row per (review_id, order_id) pair with its lateness bucket.
+# Kept as its own constant so the bucket definition is written once: the
+# aggregation below and the confidence intervals in src/build_stats.py both
+# build on this.
+BUCKETED_REVIEWS_SQL = """
 WITH pairs AS (
     SELECT DISTINCT review_id, order_id, review_score FROM order_reviews
-),
-bucketed AS (
-    SELECT
-        p.review_score,
-        CASE
-            WHEN o.order_delivered_customer_date <= o.order_estimated_delivery_date
-                THEN 'on time or early'
-            WHEN julianday(o.order_delivered_customer_date)
-                 - julianday(o.order_estimated_delivery_date) <= 7
-                THEN '1-7 days late'
-            WHEN julianday(o.order_delivered_customer_date)
-                 - julianday(o.order_estimated_delivery_date) <= 14
-                THEN '8-14 days late'
-            WHEN julianday(o.order_delivered_customer_date)
-                 - julianday(o.order_estimated_delivery_date) <= 30
-                THEN '15-30 days late'
-            ELSE 'over 30 days late'
-        END AS delivery_bucket
-    FROM pairs p
-    JOIN orders o ON o.order_id = p.order_id
-    WHERE o.order_status = 'delivered'
-      AND o.order_delivered_customer_date IS NOT NULL
 )
+SELECT
+    p.review_score,
+    CASE
+        WHEN o.order_delivered_customer_date <= o.order_estimated_delivery_date
+            THEN 'on time or early'
+        WHEN julianday(o.order_delivered_customer_date)
+             - julianday(o.order_estimated_delivery_date) <= 7
+            THEN '1-7 days late'
+        WHEN julianday(o.order_delivered_customer_date)
+             - julianday(o.order_estimated_delivery_date) <= 14
+            THEN '8-14 days late'
+        WHEN julianday(o.order_delivered_customer_date)
+             - julianday(o.order_estimated_delivery_date) <= 30
+            THEN '15-30 days late'
+        ELSE 'over 30 days late'
+    END AS delivery_bucket
+FROM pairs p
+JOIN orders o ON o.order_id = p.order_id
+WHERE o.order_status = 'delivered'
+  AND o.order_delivered_customer_date IS NOT NULL
+"""
+
+LATENESS_SQL = f"""
+WITH bucketed AS ({BUCKETED_REVIEWS_SQL})
 SELECT
     delivery_bucket,
     COUNT(*) AS reviews,

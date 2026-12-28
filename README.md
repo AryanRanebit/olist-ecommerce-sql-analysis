@@ -34,13 +34,19 @@ SQL analysis of the Brazilian e-commerce dataset (Kaggle Olist): revenue categor
   size, not payment terms. Payments reconcile with items + freight for
   99.6% of orders (76 passing tests). Methods and findings:
   [docs/stage7-payments.md](docs/stage7-payments.md).
+- Statistical checks (done): 95% bootstrap intervals around the review-score
+  claims, which confirm every late bucket sits clearly below on-time and
+  correct one hedge in stage 3 - the 345-review over-30-days bucket really is
+  higher than the 8-30 day buckets (+0.27, interval +0.11 to +0.44), so it is
+  not sampling noise (87 passing tests). Methods and the correction:
+  [docs/statistical-checks.md](docs/statistical-checks.md).
 - Final findings and recommendations:
   [docs/final-recommendations.md](docs/final-recommendations.md).
 
 ## Summary
 
 Analysis of ~100k real Olist marketplace orders (2016-2018) in SQL on
-SQLite, built as a reproducible pipeline with 76 independent tests. Main
+SQLite, built as a reproducible pipeline with 87 independent tests. Main
 findings: R$ 13.22M delivered revenue with a Black Friday 2017 peak;
 orders delivered 8-30 days late average 1.6-1.8 stars against 4.29
 on time; 97% of customers order only once; the worst tenth of sellers is
@@ -54,6 +60,7 @@ than explaining lower review scores.
 ![Review score vs lateness](docs/charts/review_vs_lateness.png)
 ![Segment revenue share](docs/charts/segment_revenue_share.png)
 ![Instalments and basket size](docs/charts/payment_instalments.png)
+![Review score by lateness with 95% intervals](docs/charts/review_lateness_ci.png)
 
 ## Interactive dashboard
 
@@ -105,6 +112,7 @@ python src/build_segmentation.py   # customer segmentation tables
 python src/build_lateness.py       # seller and category lateness tables
 python src/build_window_analysis.py # Stage 6 window-function tables
 python src/build_payments.py       # Stage 7 payment behaviour tables
+python src/build_stats.py          # bootstrap intervals for the review claims
 python src/build_charts.py         # README charts (needs matplotlib)
-python -m pytest tests/ -q       # 76 integrity + analysis tests
+python -m pytest tests/ -q       # 87 integrity + analysis tests
 ```
