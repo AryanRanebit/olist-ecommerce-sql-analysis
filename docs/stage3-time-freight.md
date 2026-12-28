@@ -56,7 +56,10 @@ Headline findings:
   **1.75/1.62 stars at 8-14 / 15-30 days late**.
 - The "over 30 days late" bucket averages 2.02, slightly above the 8-30
   day buckets - a small sample (345 reviews, 0.36%), so treat it as noise,
-  not recovery.
+  not recovery. **Corrected in [statistical-checks.md](statistical-checks.md):**
+  the interval says that gap is real in this sample (+0.27, 95% interval
+  +0.11 to +0.44), so it is a small but genuine pattern, not noise. Why it
+  happens is not something this dataset can answer.
 - Practical read: missing the promised date by more than a week is what
   destroys the rating, not being a few days late.
 

@@ -1,0 +1,4 @@
+group_a,group_b,a_reviews,b_reviews,a_mean,b_mean,difference,diff_ci95_low,diff_ci95_high,diff_clear_of_zero
+over 30 days late,8-14 days late,345,1758,2.02,1.75,0.27,0.11,0.44,yes
+over 30 days late,15-30 days late,345,1169,2.02,1.62,0.41,0.24,0.58,yes
+8-14 days late,15-30 days late,1758,1169,1.75,1.62,0.13,0.04,0.22,yes
